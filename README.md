@@ -4,7 +4,7 @@ Static source for [8etech.com](https://8etech.com/), the 8eTech studio showcase 
 
 ## Local preview
 
-From the repository root, start a local HTTP server with Python 3.
+Open [index.html](index.html) directly for a quick preview. Both pages use relative paths for local assets and navigation. Use a local HTTP server to test shared theme persistence and the production-style URLs. From the repository root, run:
 
 ```sh
 python3 -m http.server 8000 --bind 127.0.0.1
