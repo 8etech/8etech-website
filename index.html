@@ -4,8 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="8eTech is an independent open-source software studio and the home of Cords.">
-<meta name="theme-color" content="#f5f6f9">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f5f6f9" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111622" media="(prefers-color-scheme: dark)">
 <title>8eTech | Independent open-source software</title>
+<script src="theme.js"></script>
 <link rel="stylesheet" href="style.css">
 <script src="art.js" defer></script>
 </head>
@@ -13,7 +16,14 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="shell header">
   <a href="#top" aria-label="8eTech home"><img src="8eTech.svg" width="112" height="29" alt="8eTech"></a>
-  <nav aria-label="Main navigation"><a href="#cords">Cords</a><a href="#about">About</a></nav>
+  <div class="header-controls">
+    <nav aria-label="Main navigation"><a href="#cords">Cords</a><a href="#about">About</a></nav>
+    <label class="theme-switch" hidden>
+      <input type="checkbox" role="switch">
+      <span class="theme-track" aria-hidden="true"></span>
+      Dark mode
+    </label>
+  </div>
 </header>
 <main id="main" class="shell">
   <section class="hero" aria-labelledby="title">
