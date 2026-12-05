@@ -1,85 +1,98 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="8eTech is an independent open-source software studio and the home of Cords.">
-<meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f5f6f9" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#111622" media="(prefers-color-scheme: dark)">
-<title>8eTech | Independent open-source software</title>
-<link rel="canonical" href="https://8etech.com/">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://8etech.com/">
-<meta property="og:site_name" content="8eTech">
-<meta property="og:title" content="8eTech | Independent open-source software">
-<meta property="og:description" content="8eTech is an independent open-source software studio and the home of Cords.">
-<meta property="og:image" content="https://8etech.com/8etech-social-card.png">
-<meta property="og:image:type" content="image/png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="8eTech wordmark in white and blue on a dark background">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="8eTech | Independent open-source software">
-<meta name="twitter:description" content="8eTech is an independent open-source software studio and the home of Cords.">
-<meta name="twitter:image" content="https://8etech.com/8etech-social-card.png">
-<meta name="twitter:image:alt" content="8eTech wordmark in white and blue on a dark background">
-<script src="theme.js"></script>
-<link rel="stylesheet" href="style.css?v=3">
-<script src="art.js" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>8eTech | Independent open-source software studio</title>
+  <meta name="description" content="8eTech builds open-source software you can inspect, modify, and run yourself. Meet Cords, our self-hosted chat project.">
+  <link rel="canonical" href="https://8etech.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="8eTech">
+  <meta property="og:url" content="https://8etech.com/">
+  <meta property="og:title" content="8eTech | Independent open-source software studio">
+  <meta property="og:description" content="8eTech builds open-source software you can inspect, modify, and run yourself. Meet Cords, our self-hosted chat project.">
+  <meta property="og:image" content="https://8etech.com/8etech-social-card.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="8eTech wordmark in white and blue on a dark background">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="8eTech | Independent open-source software studio">
+  <meta name="twitter:description" content="8eTech builds open-source software you can inspect, modify, and run yourself. Meet Cords, our self-hosted chat project.">
+  <meta name="twitter:image" content="https://8etech.com/8etech-social-card.png">
+  <meta name="twitter:image:alt" content="8eTech wordmark in white and blue on a dark background">
+  <link rel="icon" href="/assets/favicon.ico" sizes="any">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f5f6f9" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#111622" media="(prefers-color-scheme: dark)">
+  <script src="/theme.js?v=2"></script>
+  <link rel="stylesheet" href="/style.css?v=4">
+  <script src="/art.js?v=2" defer></script>
 </head>
-<body id="top">
-<a class="skip" href="#main">Skip to content</a>
-<header class="shell header">
-  <a href="#top" aria-label="8eTech home"><img src="8eTech.svg" width="112" height="29" alt="8eTech"></a>
-  <div class="header-controls">
-    <nav aria-label="Main navigation"><a href="#cords">Cords</a><a href="#about">About</a></nav>
-    <label class="theme-switch" hidden>
-      <input type="checkbox" role="switch">
-      <span class="theme-track" aria-hidden="true"></span>
-      Dark mode
-    </label>
-  </div>
-</header>
-<main id="main" class="shell">
-  <section class="hero" aria-labelledby="title">
-    <div class="intro">
-      <p class="label">Independent software studio</p>
-      <h1 id="title">Open software.<br><span>Built to be yours.</span></h1>
-      <p class="lede">8eTech builds open-source software for people who want more control over the tools they use every day.</p>
-      <a class="button" href="#cords">Meet Cords</a>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="shell header">
+    <a href="/" aria-label="8eTech home">
+      <img class="brand-light" src="/assets/wordmark-light.svg" width="112" height="29" alt="8eTech">
+      <img class="brand-dark" src="/assets/wordmark-dark.svg" width="112" height="29" alt="8eTech">
+    </a>
+    <div class="header-controls">
+      <nav aria-label="Main navigation">
+        <a href="/#work">Work</a>
+        <a href="/cords/">Cords</a>
+        <a href="/#about">About</a>
+      </nav>
+      <label class="theme-switch" hidden>
+        <input type="checkbox" role="switch">
+        <span class="theme-track" aria-hidden="true"></span>
+        Dark mode
+      </label>
     </div>
-    <div class="art" aria-hidden="true"><canvas></canvas></div>
-  </section>
-  <section id="cords" class="project" aria-labelledby="project-title">
-    <div class="project-intro">
-      <p class="label">Featured project</p>
-      <h2 id="project-title">Cords<span>.</span></h2>
-      <p>A self-hosted chat project for communities that want to run their own servers.</p>
-    </div>
-    <dl class="details">
-      <div><dt>Hosting</dt><dd>Run a server for your own community.</dd></div>
-      <div><dt>Desktop</dt><dd>A native Qt 6 client with a Rust core.</dd></div>
-      <div><dt>License</dt><dd>AGPL-3.0 open source.</dd></div>
-    </dl>
-  </section>
-  <section id="about" class="about" aria-labelledby="about-title">
-    <p class="label">About 8eTech</p>
-    <div>
-      <h2 id="about-title">Control belongs with the people who use the software.</h2>
-      <p>That starts with source code you can inspect, a license that lets you change it, and software you can run on your own infrastructure.</p>
-      <h3 class="source-heading">Source on GitHub</h3>
-      <ul class="source-links">
-        <li><a href="https://github.com/8etech/8etech-website">8eTech website</a></li>
-        <li><a href="https://github.com/8etech/logos">8eTech logos</a></li>
-        <li><a href="https://github.com/8etech/cords">Cords</a></li>
-      </ul>
-    </div>
-  </section>
-</main>
-<footer class="shell footer">
-  <a href="#top" aria-label="8eTech home"><img src="8eTech.svg" width="86" height="22" alt="8eTech"></a>
-  <a href="#top">Back to top</a>
-</footer>
+  </header>
+  <main id="main" class="shell" tabindex="-1">
+    <section class="hero" aria-labelledby="title">
+      <div class="intro">
+        <p class="label">Independent open-source software studio</p>
+        <h1 id="title">Open software.<br><span>Built to be yours.</span></h1>
+        <p class="lede">8eTech makes software you can inspect, adapt to your needs, and run on infrastructure you control.</p>
+        <a class="button" href="#work">Explore our work</a>
+      </div>
+      <div class="art studio-art" aria-hidden="true">
+        <img src="/assets/monogram-dark.svg" alt="">
+      </div>
+    </section>
+    <section id="work" aria-labelledby="work-title">
+      <h2 class="label" id="work-title">Work</h2>
+      <div class="projects">
+        <article class="project" id="cords" aria-labelledby="project-title">
+          <div class="project-intro">
+            <h3 id="project-title">Cords</h3>
+            <p>Self-hosted chat for communities that want to run their own servers.</p>
+            <a class="text-link" href="/cords/">Meet Cords <span aria-hidden="true">↗</span></a>
+          </div>
+          <div class="art cords-art" aria-hidden="true"><canvas></canvas></div>
+        </article>
+      </div>
+    </section>
+    <section id="about" class="about" aria-labelledby="about-title">
+      <h2 class="label" id="about-title">About 8eTech</h2>
+      <div>
+        <p class="studio-statement">Control belongs with the people who use the software.</p>
+        <p>We build and publish tools like Cords as open source so you can see how they work and decide how to use them. <a class="text-link" href="https://archuser.org/">Archuser.org</a> is the home of William Jones’s personal projects.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="shell footer">
+    <a href="/" aria-label="8eTech home">
+      <img class="brand-light" src="/assets/wordmark-light.svg" width="112" height="29" alt="8eTech">
+      <img class="brand-dark" src="/assets/wordmark-dark.svg" width="112" height="29" alt="8eTech">
+    </a>
+    <nav aria-label="Studio resources">
+      <a href="https://github.com/8etech">GitHub</a>
+      <a href="https://github.com/8etech/8etech-website">Website source</a>
+      <a href="https://github.com/8etech/logos">Brand kit</a>
+      <a href="mailto:william@archuser.org">Contact</a>
+    </nav>
+  </footer>
 </body>
 </html>

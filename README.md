@@ -1,6 +1,6 @@
 # 8eTech website
 
-Source for [8etech.com](https://8etech.com/), the homepage of 8eTech and its featured project, Cords. The site runs on static HTML, CSS, and JavaScript with no build step or runtime dependencies.
+Static source for [8etech.com](https://8etech.com/), the 8eTech studio showcase and the [Cords product page](https://8etech.com/cords/). Both pages use plain HTML, CSS, and JavaScript with no build step or runtime dependencies. The Cords repository owns its documentation, setup instructions, issues, and release history.
 
 ## Local preview
 
@@ -10,52 +10,40 @@ From the repository root, start a local HTTP server with Python 3.
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-Open [http://127.0.0.1:8000/](http://127.0.0.1:8000/). Using HTTP gives the theme switch a consistent browser origin for saving its preference.
+Open [the homepage](http://127.0.0.1:8000/) and [Cords](http://127.0.0.1:8000/cords/) on that origin. Check both at desktop and mobile widths. Tab through the skip link, navigation, theme switch, and resource links. Press Space on the theme switch, then navigate between pages and reload to verify persistence. Remove the `8etech-theme` local storage key and reload to test the browser preference again.
 
-## Where to make changes
+## Website files
 
-| File | What it controls |
+| Path | Purpose |
 | --- | --- |
-| [index.html](index.html) | Homepage copy, Cords and About sections, navigation, and page metadata |
-| [style.css](style.css) | Responsive layout, light and dark palettes, and theme switch styling |
-| [theme.js](theme.js) | Saved theme preference, switch behavior, and browser theme colors |
-| [art.js](art.js) | Canvas artwork in the hero section |
-| [8eTech.svg](8eTech.svg) | Wordmark used in the header and footer |
-| [8etech-social-card.png](8etech-social-card.png) | Social link preview image |
+| [index.html](index.html) | Studio homepage, Work, and About |
+| [cords/index.html](cords/index.html) | Cords overview, development status, and repository links |
+| [style.css](style.css), [theme.js](theme.js), [art.js](art.js) | Shared styling, theme preference, and cable illustration |
+| [assets/](assets/) | Wordmarks, monogram, favicon, and endorsements from the 8eTech brand kit |
+| [8etech-social-card.png](8etech-social-card.png) | Studio social card |
+| [cords-social-card-v1.png](cords-social-card-v1.png) | Cords social card |
 
-### Appearance
+Add future public products as sibling articles in the homepage Work section. Keep the shared header, footer, and theme controls in sync across both HTML files. When changing the stylesheet, update its `?v=` value on both pages. If changing a theme background, update both pages’ `theme-color` tags and the matching values in `theme.js`.
 
-The site follows the browser's light or dark preference until a visitor uses the header switch. The switch saves an override in local storage under `8etech-theme`. To test the automatic behavior again, remove that key in browser developer tools and reload. Test keyboard interaction with Tab and Space, then reload to check that the override persists.
+## Nginx deployment
 
-If you change the page background colors, update the corresponding `theme-color` values in `index.html` and `theme.js` so the browser chrome matches the page.
+Copy both HTML files, the shared CSS and JavaScript files, the `assets/` directory, and both social card PNGs into the existing Nginx document root. Preserve paths and capitalization. The normal `index index.html;` directive serves `cords/index.html` at `/cords/`. Requests to `/cords` should redirect to `/cords/`. The existing `8eTech.svg` can remain at the root for compatibility with direct links.
 
-### Social link previews
+## Social link previews
 
-Open Graph and X card tags live in the `<head>` of `index.html`. Keep their titles, descriptions, and image alt text in sync. If you replace the social card, update both image URLs and the Open Graph dimensions and MIME type as needed. The current card is a 1200 × 630 PNG. Use a publicly reachable HTTPS image URL because preview crawlers fetch it separately from the page.
+Each page declares its own canonical URL, Open Graph tags, and X large-image card in the HTML head. Each image is a 1200 × 630 PNG fetched from its own public HTTPS URL. If replacing a card, use a new image filename and update both image tags, alt text, and any changed dimensions or MIME type.
 
-## Deployment
-
-Serve these files together from the Nginx document root for `8etech.com`, preserving their names and capitalization.
-
-```text
-index.html
-style.css
-theme.js
-art.js
-8eTech.svg
-8etech-social-card.png
-```
-
-When changing `style.css`, increment the `?v=` value on its link in `index.html` so browsers request the updated stylesheet. Deploy the stylesheet and HTML together.
-
-After deployment, check the live homepage at desktop and mobile widths, verify the theme switch, and confirm that the preview image is served as a PNG.
+After deployment, check both page URLs and both image URLs without authentication.
 
 ```sh
+curl -fsSI https://8etech.com/
+curl -fsSI https://8etech.com/cords/
 curl -fsSI https://8etech.com/8etech-social-card.png
+curl -fsSI https://8etech.com/cords-social-card-v1.png
 ```
 
-Expect an HTTP 200 response with `Content-Type: image/png`. Social platforms can cache previews independently of your web server, so an existing preview may take time to refresh.
+Expect HTTP 200 with `text/html` for the pages and `image/png` for the artwork. Check the public URLs in a platform preview or debugger to confirm the crawler can reach them and shows the right card. Existing posts may use cached previews.
 
 ## License
 
-The website code is available under the [MIT License](LICENSE). The social preview image is the original dark card from the [8eTech logo kit](https://pubcode.archuser.org/8etech/logos), licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+The website code is available under the [MIT License](LICENSE). The original studio social card and the brand artwork are from the [8eTech logo kit](https://pubcode.archuser.org/8etech/logos), licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).

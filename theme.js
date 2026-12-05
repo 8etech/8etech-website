@@ -11,12 +11,23 @@
     });
   }
 
-  try {
-    const savedTheme = localStorage.getItem(storageKey);
-    if (savedTheme === 'light' || savedTheme === 'dark') applyTheme(savedTheme);
-  } catch {
-    // The switch still works for this page when storage is unavailable.
+  function restoreTheme() {
+    try {
+      const savedTheme = localStorage.getItem(storageKey);
+      if (savedTheme === 'light' || savedTheme === 'dark') {
+        applyTheme(savedTheme);
+      } else {
+        delete root.dataset.theme;
+        chromeColors.forEach((meta, index) => {
+          meta.content = index === 0 ? '#f5f6f9' : '#111622';
+        });
+      }
+    } catch {
+      // The switch still works for this page when storage is unavailable.
+    }
   }
+
+  restoreTheme();
 
   document.addEventListener('DOMContentLoaded', () => {
     const control = document.querySelector('.theme-switch');
@@ -28,6 +39,11 @@
 
     syncSwitch();
     browserTheme.addEventListener('change', syncSwitch);
+    window.addEventListener('pageshow', event => {
+      if (!event.persisted) return;
+      restoreTheme();
+      syncSwitch();
+    });
     input.addEventListener('change', () => {
       const theme = input.checked ? 'dark' : 'light';
       applyTheme(theme);
